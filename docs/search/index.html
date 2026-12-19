@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search | Explorit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="../index.html" class="logo">✦ explorit<span>.</span></a>
+
+    <div class="nav-links">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#categories">Discover</a>
+        <a href="../index.html#colleges">Colleges</a>
+        <a href="../index.html#stays">PG & Hostels</a>
+        <a href="../index.html#food">Food</a>
+        <a href="../index.html#explore">Explore Pune</a>
+    </div>
+
+    <div class="nav-actions"></div>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+</nav>
+
+<main>
+
+<section class="categories section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">SEARCH</span>
+            
+            <h2>Search Explorit.</h2>
+            <p>Type a college, area, PG, mess, tiffin or place name.</p>
+            
+        </div>
+        <a href="../index.html" class="text-link">← Back to home</a>
+    </div>
+
+    <form class="search-box" action="index.html" method="get" autocomplete="off">
+        <span class="search-icon">⌕</span>
+        <input type="text" name="q" value="" placeholder="Search colleges, PGs, food, places...">
+        <button type="submit">Explore →</button>
+    </form>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+<footer id="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <a href="../index.html" class="logo">✦ explorit<span>.</span></a>
+            <p>Helping students find their place<br>and explore their city.</p>
+        </div>
+        <div><h4>Discover</h4><a href="../colleges/index.html">Colleges</a><a href="../stays/index.html">PG & Hostels</a><a href="../food/index.html">Food</a></div>
+        <div><h4>Explore</h4><a href="../places/index.html">Places in Pune</a><a href="../index.html#calculator">Budget planner</a><a href="https://www.google.com/maps" target="_blank" rel="noopener">Maps</a></div>
+        <div><h4>Connect</h4><a href="https://www.instagram.com/_serene.999?cnvx=MWtjcHEyZHBiemRveQ==" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@rajmalve-i2k?si=9v_69auXuA4CCKjB" target="_blank" rel="noopener">YouTube</a><a href="mailto:rajmalve07@gmail.com">Email</a></div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Explorit. Built for student life.</span>
+        <span>Explore. Discover. Experience.</span>
+    </div>
+</footer>
+
+<script src="../static/script.js"></script>
+<script>
+    // College card pe click karne se uska page khulta hai
+    document.addEventListener('click', function (e) {
+        var card = e.target.closest('[data-href]');
+        if (card && !e.target.closest('a')) location.href = card.dataset.href;
+    });
+</script>
+</body>
+</html>

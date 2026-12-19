@@ -248,7 +248,7 @@ def home():
     return render_template("index.html", colleges=get_colleges()[:3], places=get_places()[:3])
 
 
-@app.route("/colleges")
+@app.route("/colleges/")
 def colleges_page():
     colleges = get_colleges()
     return render_template(
@@ -258,7 +258,7 @@ def colleges_page():
         subtitle=f"{len(colleges)} colleges and universities across Pune.")
 
 
-@app.route("/stays")
+@app.route("/stays/")
 def stays_page():
     return render_template(
         "listing.html", kind="stays", items=STAYS,
@@ -267,7 +267,7 @@ def stays_page():
         subtitle="Discover accommodation near Pune colleges.")
 
 
-@app.route("/food")
+@app.route("/food/")
 def food_page():
     return render_template(
         "listing.html", kind="food", items=FOOD,
@@ -276,7 +276,7 @@ def food_page():
         subtitle="Find food options near your campus.")
 
 
-@app.route("/places")
+@app.route("/places/")
 def places_page():
     return render_template(
         "listing.html", kind="places", items=get_places(),
@@ -285,7 +285,7 @@ def places_page():
         subtitle="Discover the places that make Pune special.")
 
 
-@app.route("/college/<slug>")
+@app.route("/college/<slug>/")
 def college_detail(slug):
     college = next((c for c in get_colleges() if c["slug"] == slug), None)
     if college is None:
@@ -302,13 +302,13 @@ def college_detail(slug):
                            stay=stay, food=food)
 
 
-@app.route("/photos")
+@app.route("/photos/")
 def photos_page():
     # Helper page: kaunsi photo ka kya naam rakhna hai aur kaunsi mil gayi
     return render_template("photos.html", colleges=get_colleges(), places=get_places())
 
 
-@app.route("/search")
+@app.route("/search/")
 def search_page():
     q = request.args.get("q", "").strip()[:100]
     tokens = [t for t in words(q) if t not in STOP_WORDS]
