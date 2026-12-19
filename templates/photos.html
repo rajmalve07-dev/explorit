@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}Photos checklist | Explorit{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">HELPER PAGE</span>
+            <h2>Photos checklist.</h2>
+            <p>Photo ko neeche likhe naam se <b>static/images/colleges/</b> ya <b>static/images/places/</b> me save karo (jpg, png ya webp). Phir page refresh karo.</p>
+        </div>
+        <a href="{{ url_for('home') }}" class="text-link">← Back to home</a>
+    </div>
+
+    <h3 style="margin:24px 0 8px">Colleges ({{ colleges|selectattr('has_photo')|list|length }}/{{ colleges|length }} photos mil gayi)</h3>
+    <div style="overflow-x:auto">
+    <table style="border-collapse:collapse;width:100%">
+        {% for c in colleges %}
+        <tr style="border-bottom:1px solid rgba(128,128,128,.25)">
+            <td style="padding:8px">{{ '✅' if c.has_photo else '❌' }}</td>
+            <td style="padding:8px">{{ c.name }}</td>
+            <td style="padding:8px"><code>static/images/colleges/{{ c.slug }}.jpg</code></td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+
+    <h3 style="margin:32px 0 8px">Places ({{ places|selectattr('has_photo')|list|length }}/{{ places|length }} photos mil gayi)</h3>
+    <div style="overflow-x:auto">
+    <table style="border-collapse:collapse;width:100%">
+        {% for p in places %}
+        <tr style="border-bottom:1px solid rgba(128,128,128,.25)">
+            <td style="padding:8px">{{ '✅' if p.has_photo else '❌' }}</td>
+            <td style="padding:8px">{{ p.name }}</td>
+            <td style="padding:8px"><code>static/images/places/{{ p.slug }}.jpg</code></td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% from "_cards.html" import college_card, stay_card, food_card, place_card %}
+{% block title %}{{ heading }} | Explorit{% endblock %}
+{% block content %}
+<section class="{{ section_class }} section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">{{ eyebrow }}</span>
+            <h2>{{ heading }}</h2>
+            <p>{{ subtitle }}</p>
+        </div>
+        <a href="{{ url_for('home') }}" class="text-link">← Back to home</a>
+    </div>
+
+    {% if kind == 'colleges' %}
+    <div class="college-grid">
+        {% for c in items %}{{ college_card(c) }}{% endfor %}
+    </div>
+    {% elif kind == 'stays' %}
+    <div class="stay-grid">
+        {% for s in items %}{{ stay_card(s, loop.index0) }}{% endfor %}
+    </div>
+    <p class="disclaimer">These are discovery links, not verified accommodation listings. Rent, availability and contact details must be confirmed with the provider.</p>
+    {% elif kind == 'food' %}
+    <div class="food-grid">
+        {% for f in items %}{{ food_card(f, loop.index0) }}{% endfor %}
+    </div>
+    {% elif kind == 'places' %}
+    <div class="places-grid">
+        {% for p in items %}{{ place_card(p) }}{% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

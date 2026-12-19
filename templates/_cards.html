@@ -1,0 +1,33 @@
+{% macro college_card(c, link=true) %}
+<article class="college-card"{% if link %} data-href="{{ url_for('college_detail', slug=c.slug) }}" style="cursor:pointer"{% endif %}>
+    <img src="{{ c.images[0] if c.images else '' }}" alt="{{ c.name }}">
+    <div class="college-info"><span class="tag">{{ (c.type or 'college')|upper }}</span>
+        <h3>{{ c.name }}</h3>
+        <p>{{ c.area }}, Pune</p>
+        {% if c.website %}<a href="{{ c.website }}" target="_blank" rel="noopener">Official website ↗</a>{% endif %}
+    </div>
+</article>
+{% endmacro %}
+
+{% macro stay_card(s, i) %}
+<article class="stay-card">
+    <div class="stay-image {{ 'stay-img-one' if i % 2 == 0 else 'stay-img-two' }}"><span>{{ 'STUDENT LIVING' if i % 2 == 0 else 'FIND YOUR SPACE' }}</span></div>
+    <div class="stay-info"><h3>{{ s.title }}</h3>
+        <p>{{ s.sub }}</p>
+        <a href="{{ s.url }}" target="_blank" rel="noopener">View nearby options ↗</a>
+    </div>
+</article>
+{% endmacro %}
+
+{% macro food_card(f, i) %}
+<a href="{{ f.url }}" target="_blank" rel="noopener" class="food-card">
+    <div class="food-icon">{{ ['🍛', '🥗', '🍕'][i % 3] }}</div><div><h3>{{ f.title }}</h3><p>{{ f.sub }}</p></div><span>↗</span>
+</a>
+{% endmacro %}
+
+{% macro place_card(p) %}
+<a class="place-card" href="https://www.google.com/maps/search/{{ (p.name ~ ' Pune')|urlencode }}/" target="_blank" rel="noopener">
+    <img src="{{ p.images[0] if p.images else '' }}" alt="{{ p.name }}">
+    <div><span>{{ (p.category or '')|upper }}</span><h3>{{ p.name }}</h3></div>
+</a>
+{% endmacro %}

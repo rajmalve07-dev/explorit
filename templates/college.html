@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% from "_cards.html" import college_card, stay_card, food_card, place_card %}
+{% block title %}{{ college.name }} | Explorit{% endblock %}
+{% block content %}
+<section class="college-section section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">{{ college.area|upper }}, PUNE</span>
+            <h2>{{ college.name }}</h2>
+            <p>{{ college.type|capitalize }} · see what is around this campus.</p>
+        </div>
+        <a href="{{ url_for('colleges_page') }}" class="text-link">← All colleges</a>
+    </div>
+    <div class="college-grid">
+        {{ college_card(college, link=false) }}
+    </div>
+</section>
+
+<section class="explore-section section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">BEYOND YOUR CAMPUS</span>
+            <h2>Explore near campus.</h2>
+            <p>Popular places around {{ college.area }} and nearby.</p>
+        </div>
+    </div>
+    <div class="places-grid">
+        {% for p in nearby %}{{ place_card(p) }}{% endfor %}
+    </div>
+    <p class="disclaimer">Distances are approximate. Check the route and timings on Google Maps before you go.</p>
+</section>
+
+<section class="stay-section section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR HOME AWAY FROM HOME</span>
+            <h2>Stay &amp; eat nearby.</h2>
+            <p>Discovery links around {{ college.name }}.</p>
+        </div>
+    </div>
+    <div class="stay-grid">
+        {{ stay_card(stay, 0) }}
+    </div>
+    <div class="food-grid" style="margin-top:24px">
+        {{ food_card(food, 0) }}
+    </div>
+    <p class="disclaimer">These are discovery links, not verified listings. Rent, availability and contact details must be confirmed with the provider.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+{% from "_cards.html" import college_card, stay_card, food_card, place_card %}
+{% block title %}Search | Explorit{% endblock %}
+{% block content %}
+<section class="categories section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">SEARCH</span>
+            {% if has_query %}
+            <h2>Results for “{{ q }}”.</h2>
+            <p>{{ total }} result{{ '' if total == 1 else 's' }} found.</p>
+            {% else %}
+            <h2>Search Explorit.</h2>
+            <p>Type a college, area, PG, mess, tiffin or place name.</p>
+            {% endif %}
+        </div>
+        <a href="{{ url_for('home') }}" class="text-link">← Back to home</a>
+    </div>
+
+    <form class="search-box" action="{{ url_for('search_page') }}" method="get" autocomplete="off">
+        <span class="search-icon">⌕</span>
+        <input type="text" name="q" value="{{ q }}" placeholder="Search colleges, PGs, food, places...">
+        <button type="submit">Explore →</button>
+    </form>
+</section>
+
+{% if has_query and total == 0 %}
+<section class="section">
+    <div class="section-heading"><div>
+        <h2>No results found.</h2>
+        <p>Try a college name (like “COEP”), an area (like “Kothrud”), or words like “pg”, “mess” or “tiffin”.</p>
+    </div></div>
+</section>
+{% endif %}
+
+{% if results.colleges %}
+<section class="college-section section">
+    <div class="section-heading"><div>
+        <span class="eyebrow">COLLEGES</span>
+        <h2>{{ results.colleges|length }} college{{ '' if results.colleges|length == 1 else 's' }}</h2>
+    </div></div>
+    <div class="college-grid">
+        {% for c in results.colleges %}{{ college_card(c) }}{% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if results.stays %}
+<section class="stay-section section">
+    <div class="section-heading"><div>
+        <span class="eyebrow">PG &amp; HOSTELS</span>
+        <h2>{{ results.stays|length }} stay option{{ '' if results.stays|length == 1 else 's' }}</h2>
+    </div></div>
+    <div class="stay-grid">
+        {% for s in results.stays %}{{ stay_card(s, loop.index0) }}{% endfor %}
+    </div>
+    <p class="disclaimer">These are discovery links, not verified accommodation listings. Rent, availability and contact details must be confirmed with the provider.</p>
+</section>
+{% endif %}
+
+{% if results.food %}
+<section class="food-section section">
+    <div class="section-heading"><div>
+        <span class="eyebrow">MESS &amp; FOOD</span>
+        <h2>{{ results.food|length }} food option{{ '' if results.food|length == 1 else 's' }}</h2>
+    </div></div>
+    <div class="food-grid">
+        {% for f in results.food %}{{ food_card(f, loop.index0) }}{% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if results.places %}
+<section class="explore-section section">
+    <div class="section-heading"><div>
+        <span class="eyebrow">EXPLORE PUNE</span>
+        <h2>{{ results.places|length }} place{{ '' if results.places|length == 1 else 's' }}</h2>
+    </div></div>
+    <div class="places-grid">
+        {% for p in results.places %}{{ place_card(p) }}{% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
